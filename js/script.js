@@ -5,7 +5,6 @@
 // kad se stranica učita, pokreni sve funkcije
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
-  initDestFilter();
   initDestExpand();
   initLightbox();
   initFormValidation();
@@ -37,31 +36,6 @@ function initMobileNav() {
   });
 }
 
-
-/* ---------- 2. Filter destinacija ---------- */
-function initDestFilter() {
-  const buttons = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.dest-item');
-  if (!buttons.length || !cards.length) return;
-
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      // samo jedan filter je aktivan
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      // filter dolazi iz data-filter atributa dugmeta
-      const filter = btn.dataset.filter;
-
-      cards.forEach(card => {
-        // kategorije destinacije dolaze iz data-category (može ih biti više)
-        const categories = card.dataset.category || '';
-        const match = filter === 'sve' || categories.includes(filter);
-        card.classList.toggle('hidden', !match);   // sakrij ako ne odgovara
-      });
-    });
-  });
-}
 
 
 /* ---------- 3. "Saznaj više" — otvaranje detalja destinacije ---------- */
