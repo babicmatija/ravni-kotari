@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kontakt — Turistička organizacija Ravni Kotari.">
+  <title>Kontakt — Ravni Kotari</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Ravni Kotari</a>
+      <button class="nav-toggle" aria-label="Otvori meni" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="main-nav">
+        <a href="index.html">Početna</a>
+        <a href="o-nama.html">O nama</a>
+        <a href="destinacije.html">Destinacije</a>
+        <a href="galerija.html">Galerija</a>
+        <a href="kontakt.html" class="active">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Kontakt</h1>
+        <p>Za pitanja o destinacijama, smeštaju i manifestacijama pišite nam ili nas pozovite.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+
+        <div>
+          <h2>Podaci za kontakt</h2>
+          <p>Odgovaramo na poruke radnim danima, obično u roku od jednog radnog dana.</p>
+
+          <div class="contact-info-item">
+            <strong>Adresa</strong>
+            Šetalište kneza Branimira 1, 23420 Benkovac
+          </div>
+          <div class="contact-info-item">
+            <strong>Telefon</strong>
+            +385 23 000 000
+          </div>
+          <div class="contact-info-item">
+            <strong>Email</strong>
+            info@ravnikotari.hr
+          </div>
+          <div class="contact-info-item">
+            <strong>Radno vreme</strong>
+            Pon–Pet: 08:00–16:00 · Subota i nedelja: zatvoreno
+          </div>
+        </div>
+
+        <div>
+          <h2>Pošaljite poruku</h2>
+          <form id="contact-form" class="form" novalidate>
+            <div class="form-success">Hvala vam. Vaša poruka je poslata — odgovorićemo u najkraćem roku.</div>
+
+            <div class="form-row">
+              <label for="name">Ime i prezime</label>
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="Vaše ime">
+              <span class="field-error"></span>
+            </div>
+
+            <div class="form-row">
+              <label for="email">Email adresa</label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="vas@email.com">
+              <span class="field-error"></span>
+            </div>
+
+            <div class="form-row">
+              <label for="subject">Tema</label>
+              <select id="subject" name="subject">
+                <option value="">-- Odaberite temu --</option>
+                <option value="putovanje">Planiranje putovanja</option>
+                <option value="informacije">Opšte informacije</option>
+                <option value="saradnja">Poslovna saradnja</option>
+                <option value="drugo">Drugo</option>
+              </select>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="form-row">
+              <label for="message">Poruka</label>
+              <textarea id="message" name="message" placeholder="Napišite vašu poruku..."></textarea>
+              <span class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn">Pošalji poruku</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="container">
+        <div class="map">
+          <iframe
+            src="https://maps.google.com/maps?q=Benkovac,%20Croatia&t=&z=10&ie=UTF8&iwloc=&output=embed"
+            title="Mapa — Benkovac, Ravni Kotari"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Ravni Kotari</h4>
+          <p>Turistička organizacija Ravni Kotari<br>
+          Šetalište kneza Branimira 1, 23420 Benkovac<br>
+          +385 23 000 000 · info@ravnikotari.hr</p>
+        </div>
+        <div>
+          <h4>Stranice</h4>
+          <ul>
+            <li><a href="index.html">Početna</a></li>
+            <li><a href="o-nama.html">O nama</a></li>
+            <li><a href="destinacije.html">Destinacije</a></li>
+            <li><a href="galerija.html">Galerija</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Radno vreme</h4>
+          <p>Pon–Pet: 08:00–16:00<br>Subota i nedelja: zatvoreno</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Turistička organizacija Ravni Kotari
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Nazad na vrh">↑</button>
+  <script src="js/script.js"></script>
+</body>
+</html>
