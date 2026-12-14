@@ -1,17 +1,8 @@
 /* ============================================================
-   Ravni Kotari — glavna skripta
-
-   Sadrži:
-   1. Mobilni meni (hamburger)
-   2. Filter destinacija
-   3. Expand "Saznaj više" kod destinacija
-   4. Lightbox galerije
-   5. Validacija kontakt forme
-   6. Scroll reveal (opciono — aktivira se samo ako elementi
-      imaju klasu .reveal)
-   7. "Nazad na vrh" dugme
+   Ravni Kotari — skripta
    ============================================================ */
 
+// kad se stranica učita, pokreni sve funkcije
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initDestFilter();
@@ -23,19 +14,20 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/* ---------- 1. Mobilni meni ---------- */
+/* ---------- 1. Mobilni meni (hamburger) ---------- */
 function initMobileNav() {
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.nav');
-  if (!toggle || !nav) return;
+  if (!toggle || !nav) return;   // ako nema elemenata, prekini
 
+  // klik na hamburger otvara/zatvara meni
   toggle.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     toggle.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
   });
 
-  // Zatvori meni nakon klika na link (bitno na mobilnom)
+  // zatvori meni kad se klikne na link (bitno na mobilnom)
   nav.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       nav.classList.remove('open');
@@ -54,22 +46,25 @@ function initDestFilter() {
 
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
+      // samo jedan filter je aktivan
       buttons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      const filter = btn.dataset.filter; // "sve", "more", "priroda", "istorija", "gastronomija"
+      // filter dolazi iz data-filter atributa dugmeta
+      const filter = btn.dataset.filter;
 
       cards.forEach(card => {
+        // kategorije destinacije dolaze iz data-category (može ih biti više)
         const categories = card.dataset.category || '';
         const match = filter === 'sve' || categories.includes(filter);
-        card.classList.toggle('hidden', !match);
+        card.classList.toggle('hidden', !match);   // sakrij ako ne odgovara
       });
     });
   });
 }
 
 
-/* ---------- 3. Expand "Saznaj više" kod destinacija ---------- */
+/* ---------- 3. "Saznaj više" — otvaranje detalja destinacije ---------- */
 function initDestExpand() {
   const items = document.querySelectorAll('.dest-item');
   if (!items.length) return;
@@ -79,7 +74,7 @@ function initDestExpand() {
     if (!toggle) return;
 
     toggle.addEventListener('click', () => {
-      const open = item.classList.toggle('open');
+      const open = item.classList.toggle('open');   // dodaj/skloni .open
       toggle.setAttribute('aria-expanded', String(open));
     });
   });
@@ -95,20 +90,21 @@ function initLightbox() {
   const imgEl = lightbox.querySelector('.lightbox-img');
   const counter = lightbox.querySelector('.lightbox-counter');
 
-  // Skupi sve slike iz galerije u niz
+  // skupi sve slike iz galerije u niz (src + alt)
   const images = Array.from(items).map(item => {
     const img = item.querySelector('img');
     return { src: img.src, alt: img.alt };
   });
 
-  let current = 0;
+  let current = 0;   // indeks trenutno prikazane slike
 
+  // otvori lightbox sa slikom na datom indeksu
   function open(index) {
     current = index;
     update();
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';   // blokiraj skrol pozadine
   }
 
   function close() {
@@ -117,22 +113,24 @@ function initLightbox() {
     document.body.style.overflow = '';
   }
 
+  // prikaži trenutnu sliku i brojač
   function update() {
     imgEl.src = images[current].src;
     imgEl.alt = images[current].alt;
     counter.textContent = `${current + 1} / ${images.length}`;
   }
 
+  // sledeća / prethodna (kružno — sa kraja na početak)
   function next() {
     current = (current + 1) % images.length;
     update();
   }
-
   function prev() {
     current = (current - 1 + images.length) % images.length;
     update();
   }
 
+  // klik na sliku u galeriji otvara lightbox
   items.forEach((item, i) => {
     item.addEventListener('click', () => open(i));
   });
@@ -141,12 +139,12 @@ function initLightbox() {
   lightbox.querySelector('.lightbox-next').addEventListener('click', next);
   lightbox.querySelector('.lightbox-prev').addEventListener('click', prev);
 
-  // Klik na pozadinu (ne na sliku) zatvara lightbox
+  // klik na tamnu pozadinu (ne na sliku) takođe zatvara
   lightbox.addEventListener('click', e => {
     if (e.target === lightbox) close();
   });
 
-  // Tastatura: Esc, strelice levo/desno
+  // tastatura: Esc zatvara, strelice listaju
   document.addEventListener('keydown', e => {
     if (!lightbox.classList.contains('open')) return;
     if (e.key === 'Escape')     close();
@@ -163,7 +161,7 @@ function initFormValidation() {
 
   const success = form.querySelector('.form-success');
 
-  // Pravila: vraćaju true ako je polje ispravno, ili string sa porukom greške
+  // pravila za svako polje — funkcija vraća true ili poruku greške
   const rules = {
     name:    v => v.trim().length >= 2                  || 'Unesite ime (najmanje 2 karaktera).',
     email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)  || 'Unesite ispravan email.',
@@ -171,6 +169,7 @@ function initFormValidation() {
     message: v => v.trim().length >= 10                   || 'Poruka mora imati najmanje 10 karaktera.'
   };
 
+  // proveri jedno polje i prikaži/sakrij grešku
   function validateField(field) {
     const row = field.closest('.form-row');
     const rule = rules[field.name];
@@ -187,9 +186,11 @@ function initFormValidation() {
     return false;
   }
 
-  // Validacija na "blur", a nakon prve greške i na svaki unos
+  // validacija kad polje izgubi fokus
   form.querySelectorAll('input, textarea, select').forEach(field => {
     field.addEventListener('blur', () => validateField(field));
+
+    // ako je već bila greška, validiraj ponovo na svaki unos
     field.addEventListener('input', () => {
       if (field.closest('.form-row').classList.contains('error')) {
         validateField(field);
@@ -198,15 +199,16 @@ function initFormValidation() {
   });
 
   form.addEventListener('submit', e => {
-    e.preventDefault(); // demo — ne šaljemo stvarno
+    e.preventDefault();   // ne dozvoli pravo slanje forme (demo)
 
+    // validiraj sva polja
     let valid = true;
     form.querySelectorAll('input, textarea, select').forEach(field => {
       if (rules[field.name] && !validateField(field)) valid = false;
     });
 
     if (valid) {
-      // U pravom projektu ovde bi išao fetch() ka serveru
+      // prikaži poruku uspeha, resetuj formu, sakrij poruku posle 5s
       success.classList.add('show');
       form.reset();
       setTimeout(() => success.classList.remove('show'), 5000);
@@ -215,22 +217,23 @@ function initFormValidation() {
 }
 
 
-/* ---------- 6. Scroll reveal (opciono) ---------- */
+/* ---------- 6. Scroll reveal (animacija pojavljivanja) ---------- */
 function initScrollReveal() {
   const els = document.querySelectorAll('.reveal');
-  if (!els.length) return; // nema .reveal elemenata — ništa ne radi
+  if (!els.length) return;   // nema .reveal elemenata — ništa ne radi
 
-  // Fallback za starije browsere — samo prikaži sve
+  // fallback za starije browsere bez IntersectionObserver
   if (!('IntersectionObserver' in window)) {
     els.forEach(el => el.classList.add('visible'));
     return;
   }
 
+  // kad element uđe u vidno polje, dodaj mu klasu .visible
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        observer.unobserve(entry.target); // animiraj samo jednom
+        observer.unobserve(entry.target);   // animiraj samo jednom
       }
     });
   }, { threshold: 0.12 });
@@ -244,10 +247,12 @@ function initBackToTop() {
   const btn = document.querySelector('.to-top');
   if (!btn) return;
 
+  // prikaži dugme kad se skroluje više od 400px
   window.addEventListener('scroll', () => {
     btn.classList.toggle('show', window.scrollY > 400);
   }, { passive: true });
 
+  // klik — glatko skroluj na vrh
   btn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });

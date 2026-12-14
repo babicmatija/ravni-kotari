@@ -1,30 +1,34 @@
 /* ============================================================
-   Ravni Kotari — jednostavan, čist stil
+   Ravni Kotari — stilovi sajta
    ============================================================ */
 
+/* box-sizing da padding/border ne uvećavaju širinu elemenata */
 *,
 *::before,
 *::after { box-sizing: border-box; }
 
 * { margin: 0; padding: 0; }
 
+/* glavne boje i mere — koriste se svuda preko var() */
 :root {
-  --bg: #fdfbf7;         /* topla bela, ne čisto bela */
-  --bg-alt: #f3ece0;     /* topla svetla bež umesto sive */
-  --text: #25313a;       /* tamno plavo-siva, malo mekša od crne */
-  --muted: #5c6a75;
-  --accent: #1e5a7a;     /* ostaje plava */
+  --bg: #fdfbf7;         /* pozadina stranice */
+  --bg-alt: #f3ece0;     /* pozadina naizmeničnih sekcija */
+  --text: #25313a;       /* glavni tekst */
+  --muted: #5c6a75;      /* sporedni tekst */
+  --accent: #1e5a7a;     /* plava akcent boja (linkovi, dugmići) */
   --accent-hover: #164760;
-  --border: #ddd2bf;     /* topla linija, deluje „kao papir“ */
-  --danger: #b03a2e;
-  --success-bg: #e8f3ec;
+  --border: #ddd2bf;     /* boja linija i ivica */
+  --danger: #b03a2e;     /* crvena za greške u formi */
+  --success-bg: #e8f3ec; /* zelena pozadina za uspeh */
   --success: #2e6e4a;
-  --radius: 4px;
+  --radius: 4px;         /* zaobljenje ivica */
 }
 
+/* glatko skrolovanje kad se klikne na anchor link */
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 body {
+  /* sistemski fontovi — bez Google Fonts */
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   font-size: 16px;
   line-height: 1.6;
@@ -52,12 +56,14 @@ h3 { font-size: 1.15rem; }
 p { margin-bottom: 1rem; }
 p:last-child { margin-bottom: 0; }
 
+/* glavni kontejner — centriran, sa paddingom sa strane */
 .container {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
+/* standardna sekcija i svetla varijanta za naizmenične redove */
 .section { padding: 3.5rem 0; }
 .section-alt { background: var(--bg-alt); }
 
@@ -74,8 +80,12 @@ p:last-child { margin-bottom: 0; }
   transition: background 0.15s;
 }
 .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); text-decoration: none; }
+
+/* varijanta bez pozadine (samo ivica) */
 .btn-outline { background: transparent; color: var(--accent); }
 .btn-outline:hover { background: var(--accent); color: #fff; }
+
+/* svetla varijanta za tamnu pozadinu (hero) */
 .btn-light { background: #fff; color: var(--accent); border-color: #fff; }
 .btn-light:hover { background: var(--bg-alt); border-color: var(--bg-alt); color: var(--accent); }
 
@@ -83,7 +93,7 @@ p:last-child { margin-bottom: 0; }
 .header {
   background: #fff;
   border-bottom: 1px solid var(--border);
-  position: sticky;
+  position: sticky;   /* ostaje na vrhu kad se skroluje */
   top: 0;
   z-index: 100;
 }
@@ -102,6 +112,7 @@ p:last-child { margin-bottom: 0; }
 }
 .logo:hover { text-decoration: none; color: var(--accent); }
 
+/* navigacija — linkovi u redu */
 .nav { display: flex; gap: 1.5rem; align-items: center; }
 .nav a {
   color: var(--text);
@@ -112,8 +123,10 @@ p:last-child { margin-bottom: 0; }
   transition: color 0.15s, border-color 0.15s;
 }
 .nav a:hover { text-decoration: none; color: var(--accent); }
+/* aktivna stranica ima plavu liniju ispod */
 .nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
 
+/* hamburger dugme — skriveno na desktopu, prikazuje se na mobilnom */
 .nav-toggle {
   display: none;
   width: 40px;
@@ -122,6 +135,7 @@ p:last-child { margin-bottom: 0; }
   flex-direction: column;
   justify-content: space-between;
 }
+/* tri linije hamburgera */
 .nav-toggle span {
   display: block;
   height: 2px;
@@ -129,11 +143,12 @@ p:last-child { margin-bottom: 0; }
   border-radius: 2px;
   transition: transform 0.2s, opacity 0.2s;
 }
+/* kad je meni otvoren, linije se transformišu u X */
 .nav-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
 .nav-toggle.open span:nth-child(2) { opacity: 0; }
 .nav-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero (velika slika na početnoj) ---------- */
 .hero {
   position: relative;
   min-height: 460px;
@@ -145,6 +160,7 @@ p:last-child { margin-bottom: 0; }
   padding: 4rem 1.5rem;
   background-size: cover;
   background-position: center;
+  /* tamni preliv preko slike da tekst bude čitljiv */
   background-image:
     linear-gradient(rgba(20, 35, 50, 0.55), rgba(20, 35, 50, 0.55)),
     url('../img/slika1.jpg');
@@ -162,7 +178,7 @@ p:last-child { margin-bottom: 0; }
 }
 .hero-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
 
-/* ---------- Page header (podstranice) ---------- */
+/* ---------- Page header (naslov podstranica) ---------- */
 .page-header {
   background: var(--bg-alt);
   padding: 3rem 0;
@@ -171,9 +187,10 @@ p:last-child { margin-bottom: 0; }
 .page-header h1 { margin-bottom: 0.5rem; }
 .page-header p { color: var(--muted); max-width: 640px; margin-bottom: 0; }
 
-/* ---------- Kartice (početna) ---------- */
+/* ---------- Kartice destinacija (početna) ---------- */
 .cards {
   display: grid;
+  /* automatski raspoređuje kolone, min širina 280px */
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.5rem;
   margin-top: 2rem;
@@ -186,6 +203,7 @@ p:last-child { margin-bottom: 0; }
   transition: box-shadow 0.15s;
 }
 .card:hover { box-shadow: 0 2px 8px rgba(20, 30, 40, 0.08); }
+/* slika u kartici — fiksni odnos 4:3, seče višak */
 .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .card-body { padding: 1.25rem; }
 .card-body h3 { margin-bottom: 0.4rem; }
@@ -205,7 +223,7 @@ p:last-child { margin-bottom: 0; }
 .two-col img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
 .two-col .btn { margin-top: 0.5rem; }
 
-/* ---------- Lista destinacija (destinacije.html) ---------- */
+/* ---------- Filteri i lista destinacija ---------- */
 .filter-bar {
   display: flex;
   gap: 0.5rem;
@@ -222,6 +240,7 @@ p:last-child { margin-bottom: 0; }
   transition: all 0.15s;
 }
 .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+/* aktivni filter — plava pozadina */
 .filter-btn.active {
   background: var(--accent);
   color: #fff;
@@ -230,6 +249,7 @@ p:last-child { margin-bottom: 0; }
 
 .dest-list { display: grid; gap: 1rem; }
 
+/* jedna destinacija — slika levo, tekst desno */
 .dest-item {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -240,6 +260,7 @@ p:last-child { margin-bottom: 0; }
   border-radius: var(--radius);
   align-items: start;
 }
+/* klasa koju JS dodaje kad destinacija ne odgovara filteru */
 .dest-item.hidden { display: none; }
 
 .dest-item img {
@@ -260,6 +281,7 @@ p:last-child { margin-bottom: 0; }
   font-size: 0.95rem;
   margin-bottom: 0.9rem;
 }
+/* dugme "Saznaj više" */
 .dest-toggle {
   font-size: 0.9rem;
   font-weight: 500;
@@ -269,15 +291,18 @@ p:last-child { margin-bottom: 0; }
   align-items: center;
   gap: 0.35rem;
 }
+/* strelica pored teksta — dodaje se preko CSS-a */
 .dest-toggle::after {
   content: '▾';
   font-size: 0.75rem;
   transition: transform 0.2s;
 }
+/* kad je otvoreno, strelica se obrne */
 .dest-item.open .dest-toggle::after { transform: rotate(180deg); }
 
+/* panel sa detaljima — skriven dok se ne klikne */
 .dest-more {
-  grid-column: 1 / -1;
+  grid-column: 1 / -1;   /* proteže se preko cele širine grida */
   display: none;
   padding-top: 1.25rem;
   margin-top: 1rem;
@@ -302,7 +327,7 @@ p:last-child { margin-bottom: 0; }
   gap: 0.75rem;
 }
 .gallery figure {
-  aspect-ratio: 1;
+  aspect-ratio: 1;   /* kvadratne sličice */
   overflow: hidden;
   border-radius: var(--radius);
   cursor: pointer;
@@ -313,15 +338,16 @@ p:last-child { margin-bottom: 0; }
   object-fit: cover;
   transition: transform 0.3s;
 }
+/* blago uvećanje slike kad pređeš mišem */
 .gallery figure:hover img { transform: scale(1.04); }
 
-/* ---------- Lightbox ---------- */
+/* ---------- Lightbox (uvećani prikaz slike) ---------- */
 .lightbox {
   position: fixed;
-  inset: 0;
+  inset: 0;              /* pokriva ceo ekran */
   z-index: 200;
   background: rgba(0, 0, 0, 0.9);
-  display: none;
+  display: none;         /* skriveno dok JS ne doda klasu .open */
   align-items: center;
   justify-content: center;
   padding: 2rem;
@@ -332,6 +358,7 @@ p:last-child { margin-bottom: 0; }
   max-height: 82vh;
   object-fit: contain;
 }
+/* dugmići za zatvaranje, prethodnu i sledeću sliku */
 .lightbox button {
   position: absolute;
   color: #fff;
@@ -357,7 +384,8 @@ p:last-child { margin-bottom: 0; }
   font-size: 0.85rem;
 }
 
-/* ---------- Kontakt ---------- */
+/* ---------- Kontakt stranica ---------- */
+/* dve kolone — informacije levo, forma desno */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
@@ -396,6 +424,7 @@ p:last-child { margin-bottom: 0; }
   background: #fff;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
+/* kad je polje u fokusu — plava ivica i blagi sjaj */
 .form-row input:focus,
 .form-row textarea:focus,
 .form-row select:focus {
@@ -404,6 +433,8 @@ p:last-child { margin-bottom: 0; }
   box-shadow: 0 0 0 3px rgba(30, 90, 122, 0.12);
 }
 .form-row textarea { resize: vertical; min-height: 120px; }
+
+/* greške — klasa .error se dodaje preko JS-a */
 .form-row.error input,
 .form-row.error textarea,
 .form-row.error select { border-color: var(--danger); }
@@ -414,6 +445,8 @@ p:last-child { margin-bottom: 0; }
   margin-top: 0.25rem;
 }
 .form-row.error .field-error { display: block; }
+
+/* poruka uspeha — takođe kontrolisana preko JS-a */
 .form-success {
   display: none;
   padding: 0.9rem 1rem;
@@ -424,6 +457,7 @@ p:last-child { margin-bottom: 0; }
 }
 .form-success.show { display: block; }
 
+/* mapa ispod forme */
 .map {
   margin-top: 2.5rem;
   border-radius: var(--radius);
@@ -464,7 +498,7 @@ p:last-child { margin-bottom: 0; }
   color: var(--muted);
 }
 
-/* ---------- Back to top ---------- */
+/* ---------- "Nazad na vrh" dugme ---------- */
 .to-top {
   position: fixed;
   bottom: 1.25rem;
@@ -477,19 +511,22 @@ p:last-child { margin-bottom: 0; }
   display: grid;
   place-items: center;
   font-size: 1rem;
+  /* skriveno dok se ne skroluje dovoljno */
   opacity: 0;
   visibility: hidden;
   transform: translateY(8px);
   transition: all 0.2s;
   z-index: 90;
 }
+/* klasa .show se dodaje preko JS-a na skrol */
 .to-top.show { opacity: 1; visibility: visible; transform: none; }
 
 /* ============================================================
-   Responsive
+   Responsive — pravila za ekrane manje od 800px
    ============================================================ */
 
 @media (max-width: 800px) {
+  /* prikaži hamburger, sakrij red navigacije */
   .nav-toggle { display: flex; }
   .nav {
     position: fixed;
@@ -502,24 +539,29 @@ p:last-child { margin-bottom: 0; }
     align-items: stretch;
     gap: 0;
     padding: 0.5rem;
-    transform: translateY(-150%);
+    transform: translateY(-150%);   /* sakriveno iznad ekrana */
     transition: transform 0.25s;
   }
+  /* kad JS doda .open, meni se spusti */
   .nav.open { transform: translateY(0); }
   .nav a { padding: 0.75rem 1rem; border-bottom: none; }
   .nav a.active { background: var(--bg-alt); border-radius: var(--radius); }
 
+  /* dve kolone prelaze u jednu (tekst iznad slike) */
   .two-col { grid-template-columns: 1fr; gap: 1.5rem; }
   .two-col img { order: -1; }
 
+  /* destinacija — slika preko cele širine, pa tekst */
   .dest-item { grid-template-columns: 1fr; }
   .dest-item img { aspect-ratio: 16 / 9; }
   .dest-more { grid-template-columns: 1fr; gap: 1rem; }
 
+  /* kontakt — takođe jedna kolona */
   .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
 
   .hero h1 { font-size: 2.25rem; }
   .section { padding: 2.5rem 0; }
 
+  /* footer — jedna kolona */
   .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
 }
